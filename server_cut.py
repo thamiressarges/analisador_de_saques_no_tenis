@@ -5,6 +5,7 @@ import pickle
 from collections import deque
 
 os.makedirs('serves', exist_ok=True)
+os.makedirs('landmarks', exist_ok=True)
 
 mp_pose = mp.solutions.pose
 pose = mp_pose.Pose(
@@ -88,9 +89,11 @@ while cap.isOpened():
             out = cv2.VideoWriter(output_path, fourcc, fps, (w, h))
 
         if out is not None and post_condition3_frames >= fps * 2:
+            landmarks_path = os.path.join('landmarks', f'landmarks_{base_name}_{saque_count}.pickle')
+            with open(landmarks_path, 'wb') as f:
+                pickle.dump(list(landmarks_frames), f)
 
-            with open(f'landmarks/landmarks_{filename.split(".")[0]}_{saque_count}.pickle', 'wh') as f:
-                pickle.dump(list(landmarks_frames),f)
+            landmarks_frames.clear()
 
             while len(frames) > 0:
                 out.write(frames.popleft())
