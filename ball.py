@@ -5,7 +5,7 @@ import pickle
 
 os.makedirs('landmarks', exist_ok=True)
 
-filename = "kyrgios_1"
+filename = "boy_1"
 cap = cv2.VideoCapture(f'serves/{filename}.mp4')
 
 intervalo_baixo = np.array([30, 50, 166])
